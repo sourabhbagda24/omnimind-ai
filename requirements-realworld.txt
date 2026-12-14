@@ -1,0 +1,14 @@
+# Existing torch/torchvision, transformers and PEFT are deliberately not replaced.
+rapidocr>=3.0,<4
+onnxruntime>=1.21,<2
+pypdf>=5,<7
+pypdfium2>=4.30,<6
+datasets>=3.2,<4
+scikit-learn>=1.5,<2
+# Preserve the existing tested Hugging Face / SentencePiece stack.
+transformers==4.57.6
+peft==0.18.1
+huggingface-hub>=0.34,<1
+sentencepiece==0.2.1
+protobuf>=4.25,<7
+numpy>=2.1,<3

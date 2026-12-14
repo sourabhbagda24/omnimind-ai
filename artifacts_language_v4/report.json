@@ -1,0 +1,689 @@
+{
+  "scope": "Synthetic digit-token causal Transformer; neural sum/max/parity. Report is conditioned on deterministic facts. No general LLM claim.",
+  "smoke_only": false,
+  "parameters": {
+    "base": 44115,
+    "lora_trainable": 10008,
+    "rank": 8
+  },
+  "split": {
+    "ordered_train": 3561,
+    "validation": 319,
+    "wide_test": 317,
+    "matched_old_test": 80
+  },
+  "historical": {
+    "base": {
+      "sum": 0.0,
+      "max": 0.875,
+      "parity": 0.9,
+      "report": 0.0
+    },
+    "lora": {
+      "sum": 0.025,
+      "max": 0.8875,
+      "parity": 0.8625,
+      "report": 0.4875
+    }
+  },
+  "before": {
+    "matched_original_pairs": {
+      "sum": {
+        "exact_match": 0.9875,
+        "n": 80,
+        "correct": 79,
+        "examples": [
+          {
+            "a": 0,
+            "b": 4,
+            "generated": "4",
+            "expected": "4",
+            "exact_match": true
+          },
+          {
+            "a": 0,
+            "b": 7,
+            "generated": "7",
+            "expected": "7",
+            "exact_match": true
+          },
+          {
+            "a": 0,
+            "b": 9,
+            "generated": "9",
+            "expected": "9",
+            "exact_match": true
+          }
+        ]
+      },
+      "max": {
+        "exact_match": 0.95,
+        "n": 80,
+        "correct": 76,
+        "examples": [
+          {
+            "a": 0,
+            "b": 4,
+            "generated": "4",
+            "expected": "4",
+            "exact_match": true
+          },
+          {
+            "a": 0,
+            "b": 7,
+            "generated": "7",
+            "expected": "7",
+            "exact_match": true
+          },
+          {
+            "a": 0,
+            "b": 9,
+            "generated": "9",
+            "expected": "9",
+            "exact_match": true
+          }
+        ]
+      },
+      "parity": {
+        "exact_match": 1.0,
+        "n": 80,
+        "correct": 80,
+        "examples": [
+          {
+            "a": 0,
+            "b": 4,
+            "generated": "even",
+            "expected": "even",
+            "exact_match": true
+          },
+          {
+            "a": 0,
+            "b": 7,
+            "generated": "odd",
+            "expected": "odd",
+            "exact_match": true
+          },
+          {
+            "a": 0,
+            "b": 9,
+            "generated": "odd",
+            "expected": "odd",
+            "exact_match": true
+          }
+        ]
+      },
+      "report": {
+        "exact_match": 0.0,
+        "n": 80,
+        "correct": 0,
+        "examples": [
+          {
+            "a": 0,
+            "b": 4,
+            "generated": "Invalid format: 8",
+            "expected": "total 4, largest 4, parity even",
+            "exact_match": false
+          },
+          {
+            "a": 0,
+            "b": 7,
+            "generated": "Invalid format: 0",
+            "expected": "total 7, largest 7, parity odd",
+            "exact_match": false
+          },
+          {
+            "a": 0,
+            "b": 9,
+            "generated": "Invalid format: 9 0 8",
+            "expected": "total 9, largest 9, parity odd",
+            "exact_match": false
+          }
+        ]
+      }
+    },
+    "wide_test": {
+      "sum": {
+        "exact_match": 0.943217665615142,
+        "n": 317,
+        "correct": 299,
+        "examples": [
+          {
+            "a": 39,
+            "b": 39,
+            "generated": "78",
+            "expected": "78",
+            "exact_match": true
+          },
+          {
+            "a": 68,
+            "b": 73,
+            "generated": "141",
+            "expected": "141",
+            "exact_match": true
+          },
+          {
+            "a": 0,
+            "b": 11,
+            "generated": "11",
+            "expected": "11",
+            "exact_match": true
+          }
+        ]
+      },
+      "max": {
+        "exact_match": 0.8706624605678234,
+        "n": 317,
+        "correct": 276,
+        "examples": [
+          {
+            "a": 39,
+            "b": 39,
+            "generated": "39",
+            "expected": "39",
+            "exact_match": true
+          },
+          {
+            "a": 68,
+            "b": 73,
+            "generated": "73",
+            "expected": "73",
+            "exact_match": true
+          },
+          {
+            "a": 0,
+            "b": 11,
+            "generated": "11",
+            "expected": "11",
+            "exact_match": true
+          }
+        ]
+      },
+      "parity": {
+        "exact_match": 1.0,
+        "n": 317,
+        "correct": 317,
+        "examples": [
+          {
+            "a": 39,
+            "b": 39,
+            "generated": "even",
+            "expected": "even",
+            "exact_match": true
+          },
+          {
+            "a": 68,
+            "b": 73,
+            "generated": "odd",
+            "expected": "odd",
+            "exact_match": true
+          },
+          {
+            "a": 0,
+            "b": 11,
+            "generated": "odd",
+            "expected": "odd",
+            "exact_match": true
+          }
+        ]
+      },
+      "report": {
+        "exact_match": 0.0,
+        "n": 317,
+        "correct": 0,
+        "examples": [
+          {
+            "a": 39,
+            "b": 39,
+            "generated": "Invalid format: 8",
+            "expected": "total 78, largest 39, parity even",
+            "exact_match": false
+          },
+          {
+            "a": 68,
+            "b": 73,
+            "generated": "Invalid format: 1",
+            "expected": "total 141, largest 73, parity odd",
+            "exact_match": false
+          },
+          {
+            "a": 0,
+            "b": 11,
+            "generated": "Invalid format: 0",
+            "expected": "total 11, largest 11, parity odd",
+            "exact_match": false
+          }
+        ]
+      }
+    }
+  },
+  "after": {
+    "matched_original_pairs": {
+      "sum": {
+        "exact_match": 1.0,
+        "n": 80,
+        "correct": 80,
+        "examples": [
+          {
+            "a": 0,
+            "b": 4,
+            "generated": "4",
+            "expected": "4",
+            "exact_match": true
+          },
+          {
+            "a": 0,
+            "b": 7,
+            "generated": "7",
+            "expected": "7",
+            "exact_match": true
+          },
+          {
+            "a": 0,
+            "b": 9,
+            "generated": "9",
+            "expected": "9",
+            "exact_match": true
+          }
+        ]
+      },
+      "max": {
+        "exact_match": 0.95,
+        "n": 80,
+        "correct": 76,
+        "examples": [
+          {
+            "a": 0,
+            "b": 4,
+            "generated": "4",
+            "expected": "4",
+            "exact_match": true
+          },
+          {
+            "a": 0,
+            "b": 7,
+            "generated": "7",
+            "expected": "7",
+            "exact_match": true
+          },
+          {
+            "a": 0,
+            "b": 9,
+            "generated": "9",
+            "expected": "9",
+            "exact_match": true
+          }
+        ]
+      },
+      "parity": {
+        "exact_match": 1.0,
+        "n": 80,
+        "correct": 80,
+        "examples": [
+          {
+            "a": 0,
+            "b": 4,
+            "generated": "even",
+            "expected": "even",
+            "exact_match": true
+          },
+          {
+            "a": 0,
+            "b": 7,
+            "generated": "odd",
+            "expected": "odd",
+            "exact_match": true
+          },
+          {
+            "a": 0,
+            "b": 9,
+            "generated": "odd",
+            "expected": "odd",
+            "exact_match": true
+          }
+        ]
+      },
+      "report": {
+        "exact_match": 0.675,
+        "n": 80,
+        "correct": 54,
+        "examples": [
+          {
+            "a": 0,
+            "b": 4,
+            "generated": "total 4, largest 4, parity even",
+            "expected": "total 4, largest 4, parity even",
+            "exact_match": true
+          },
+          {
+            "a": 0,
+            "b": 7,
+            "generated": "Invalid format: total 7 0 largest 7 0 parity odd",
+            "expected": "total 7, largest 7, parity odd",
+            "exact_match": false
+          },
+          {
+            "a": 0,
+            "b": 9,
+            "generated": "Invalid format: total 9 0 largest 9 1 parity odd",
+            "expected": "total 9, largest 9, parity odd",
+            "exact_match": false
+          }
+        ]
+      }
+    },
+    "wide_test": {
+      "sum": {
+        "exact_match": 1.0,
+        "n": 317,
+        "correct": 317,
+        "examples": [
+          {
+            "a": 39,
+            "b": 39,
+            "generated": "78",
+            "expected": "78",
+            "exact_match": true
+          },
+          {
+            "a": 68,
+            "b": 73,
+            "generated": "141",
+            "expected": "141",
+            "exact_match": true
+          },
+          {
+            "a": 0,
+            "b": 11,
+            "generated": "11",
+            "expected": "11",
+            "exact_match": true
+          }
+        ]
+      },
+      "max": {
+        "exact_match": 0.9684542586750788,
+        "n": 317,
+        "correct": 307,
+        "examples": [
+          {
+            "a": 39,
+            "b": 39,
+            "generated": "39",
+            "expected": "39",
+            "exact_match": true
+          },
+          {
+            "a": 68,
+            "b": 73,
+            "generated": "73",
+            "expected": "73",
+            "exact_match": true
+          },
+          {
+            "a": 0,
+            "b": 11,
+            "generated": "11",
+            "expected": "11",
+            "exact_match": true
+          }
+        ]
+      },
+      "parity": {
+        "exact_match": 1.0,
+        "n": 317,
+        "correct": 317,
+        "examples": [
+          {
+            "a": 39,
+            "b": 39,
+            "generated": "even",
+            "expected": "even",
+            "exact_match": true
+          },
+          {
+            "a": 68,
+            "b": 73,
+            "generated": "odd",
+            "expected": "odd",
+            "exact_match": true
+          },
+          {
+            "a": 0,
+            "b": 11,
+            "generated": "odd",
+            "expected": "odd",
+            "exact_match": true
+          }
+        ]
+      },
+      "report": {
+        "exact_match": 0.8990536277602523,
+        "n": 317,
+        "correct": 285,
+        "examples": [
+          {
+            "a": 39,
+            "b": 39,
+            "generated": "total 78, largest 39, parity even",
+            "expected": "total 78, largest 39, parity even",
+            "exact_match": true
+          },
+          {
+            "a": 68,
+            "b": 73,
+            "generated": "total 141, largest 73, parity odd",
+            "expected": "total 141, largest 73, parity odd",
+            "exact_match": true
+          },
+          {
+            "a": 0,
+            "b": 11,
+            "generated": "Invalid format: total 1 0 1 0 largest 1 parity odd",
+            "expected": "total 11, largest 11, parity odd",
+            "exact_match": false
+          }
+        ]
+      }
+    }
+  },
+  "history": {
+    "base": [
+      {
+        "epoch": 1,
+        "loss": 1.11466831914679,
+        "validation": {
+          "sum": 0.0219435736677116,
+          "max": 0.6426332288401254,
+          "parity": 0.7115987460815048
+        }
+      },
+      {
+        "epoch": 2,
+        "loss": 0.5492524157562656,
+        "validation": {
+          "sum": 0.06269592476489028,
+          "max": 0.7460815047021944,
+          "parity": 0.9968652037617555
+        }
+      },
+      {
+        "epoch": 3,
+        "loss": 0.35983687666005004,
+        "validation": {
+          "sum": 0.4670846394984326,
+          "max": 0.6896551724137931,
+          "parity": 1.0
+        }
+      },
+      {
+        "epoch": 4,
+        "loss": 0.20922324253235033,
+        "validation": {
+          "sum": 0.6175548589341693,
+          "max": 0.7398119122257053,
+          "parity": 1.0
+        }
+      },
+      {
+        "epoch": 5,
+        "loss": 0.15898809322116975,
+        "validation": {
+          "sum": 0.7460815047021944,
+          "max": 0.7272727272727273,
+          "parity": 1.0
+        }
+      },
+      {
+        "epoch": 6,
+        "loss": 0.12361320397052579,
+        "validation": {
+          "sum": 0.7523510971786834,
+          "max": 0.7648902821316614,
+          "parity": 1.0
+        }
+      },
+      {
+        "epoch": 7,
+        "loss": 0.11108683319316207,
+        "validation": {
+          "sum": 0.8652037617554859,
+          "max": 0.7523510971786834,
+          "parity": 1.0
+        }
+      },
+      {
+        "epoch": 8,
+        "loss": 0.09100206458974562,
+        "validation": {
+          "sum": 0.8934169278996865,
+          "max": 0.7586206896551724,
+          "parity": 1.0
+        }
+      },
+      {
+        "epoch": 9,
+        "loss": 0.08185123811715735,
+        "validation": {
+          "sum": 0.9278996865203761,
+          "max": 0.8213166144200627,
+          "parity": 1.0
+        }
+      },
+      {
+        "epoch": 10,
+        "loss": 0.0651637908980295,
+        "validation": {
+          "sum": 0.7523510971786834,
+          "max": 0.9122257053291536,
+          "parity": 1.0
+        }
+      },
+      {
+        "epoch": 11,
+        "loss": 0.04532835815620503,
+        "validation": {
+          "sum": 0.9623824451410659,
+          "max": 0.8871473354231975,
+          "parity": 1.0
+        }
+      },
+      {
+        "epoch": 12,
+        "loss": 0.03629644039020076,
+        "validation": {
+          "sum": 0.9561128526645768,
+          "max": 0.9184952978056427,
+          "parity": 1.0
+        }
+      }
+    ],
+    "lora": [
+      {
+        "epoch": 1,
+        "loss": 0.8610408657769184,
+        "validation": {
+          "sum": 0.9278996865203761,
+          "max": 0.9467084639498433,
+          "parity": 1.0,
+          "report": 0.10031347962382445
+        }
+      },
+      {
+        "epoch": 2,
+        "loss": 0.17962518279104506,
+        "validation": {
+          "sum": 0.9435736677115988,
+          "max": 0.9404388714733543,
+          "parity": 1.0,
+          "report": 0.5517241379310345
+        }
+      },
+      {
+        "epoch": 3,
+        "loss": 0.07361889159674401,
+        "validation": {
+          "sum": 0.9592476489028213,
+          "max": 0.9404388714733543,
+          "parity": 0.9937304075235109,
+          "report": 0.7021943573667712
+        }
+      },
+      {
+        "epoch": 4,
+        "loss": 0.051278727960192304,
+        "validation": {
+          "sum": 0.9811912225705329,
+          "max": 0.9561128526645768,
+          "parity": 1.0,
+          "report": 0.7836990595611285
+        }
+      },
+      {
+        "epoch": 5,
+        "loss": 0.04319483782958256,
+        "validation": {
+          "sum": 0.9686520376175548,
+          "max": 0.9467084639498433,
+          "parity": 1.0,
+          "report": 0.8338557993730408
+        }
+      },
+      {
+        "epoch": 6,
+        "loss": 0.03891493109704283,
+        "validation": {
+          "sum": 0.9811912225705329,
+          "max": 0.9498432601880877,
+          "parity": 1.0,
+          "report": 0.8338557993730408
+        }
+      },
+      {
+        "epoch": 7,
+        "loss": 0.034868666386668204,
+        "validation": {
+          "sum": 0.9937304075235109,
+          "max": 0.9717868338557993,
+          "parity": 1.0,
+          "report": 0.7711598746081505
+        }
+      },
+      {
+        "epoch": 8,
+        "loss": 0.03282413494485042,
+        "validation": {
+          "sum": 0.9843260188087775,
+          "max": 0.9467084639498433,
+          "parity": 1.0,
+          "report": 0.8840125391849529
+        }
+      }
+    ]
+  },
+  "training_seconds": 77.18535330000122,
+  "notes": [
+    "Historical matched pairs have been inspected in prior work and training corpus is larger; not a controlled architecture-only comparison. Wider held-out pairs and validation-selected checkpoints are separately reported.",
+    "No test pairs used in training; reversed operand pairs stay in one partition.",
+    "Exact match requires EOS; no deterministic arithmetic substituted for neural output."
+  ]
+}

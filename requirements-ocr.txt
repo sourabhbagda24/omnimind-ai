@@ -1,0 +1,11 @@
+# Optional local handwritten-text model and CPU optimization engines.
+# PyTorch CPU and training requirements are installed separately.
+
+transformers>=4.51,<5
+sentencepiece==0.2.1
+protobuf>=4.25,<7
+safetensors>=0.5,<1
+onnx>=1.17,<2
+onnxruntime>=1.21,<2
+onnx-ir>=0.1,<1
+openvino>=2025.2,<2027

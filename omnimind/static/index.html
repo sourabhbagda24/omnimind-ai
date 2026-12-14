@@ -1,0 +1,865 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>OmniMind AI | Model Research Lab</title>
+
+    <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/style.css">
+
+    <script defer src="/static/app.js?v=1.0.2"></script>
+</head>
+
+<body>
+
+    <aside id="sidebar">
+
+        <div class="brand">
+            <span class="logo">O<span></span></span>
+            <div>
+                OmniMind<span class="accent"> AI</span>
+                <small>MODEL RESEARCH LAB</small>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav aria-label="Research modules">
+
+            <button data-page="overview" class="active" aria-current="page">
+                <span>◈</span>Overview
+            </button>
+
+            <a class="button" href="/ocr" data-workspace hidden>Advanced OCR &amp; handwriting</a>
+            <button data-page="vision">
+                <span>▧</span>Vision playground
+            </button>
+
+            <button data-page="reason">
+                <span>⊞</span>Multimodal reasoning
+            </button>
+
+            <button data-page="bench">
+                <span>▥</span>Benchmark arena
+            </button>
+
+            <div class="nav-label">MODEL ENGINEERING</div>
+
+            <button data-page="training">
+                <span>⌁</span>Training &amp; fine-tuning
+            </button>
+
+            <button data-page="optimize">
+                <span>⚡</span>Optimization &amp; RL
+            </button>
+
+            <button data-page="registry">
+                <span>▤</span>Model registry
+            </button>
+
+            <a class="button" href="/research-lab" data-workspace hidden>CPU Research Lab</a>
+            <a class="button" href="/cloud-lab" data-workspace hidden>Cloud-trained models</a>
+            <a class="button" href="/real-world" data-workspace hidden>Real-world AI v5</a>
+        </nav>
+
+        <div class="sidebar-foot">
+            <span class="status-dot"></span>
+            CPU-first inference
+            <br>
+            <small>Local models · no API key required</small>
+        </div>
+
+    </aside>
+
+    <main>
+
+        <header>
+
+            <div>
+                <div class="eyebrow">
+                    RESEARCH WORKSPACE /
+                    <span id="crumb">OVERVIEW</span>
+                </div>
+
+                <h1 id="title">Overview</h1>
+            </div>
+
+            <div class="header-right">
+
+                <span class="badge" id="health">
+                    Connecting…
+                </span>
+
+                <a
+                    class="subtle"
+                    href="/docs"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    API docs ↗
+                </a>
+
+            </div>
+
+        </header>
+
+        <div id="error" role="alert" hidden></div>
+
+        <!-- Overview -->
+
+        <section id="overview" class="page">
+
+            <div class="hero">
+
+                <div>
+
+                    <div class="eyebrow">
+                        APPLIED AI · EXPERIMENTAL RELEASE 1.0.1
+                    </div>
+
+                    <h2>
+                        From pixels to
+                        <br>
+                        <em>verified intelligence.</em>
+                    </h2>
+
+                    <p>
+                        Train, compare and serve real models across
+                        classical ML, deep learning, tiny language
+                        models, reinforcement learning and CPU
+                        optimization. Every benchmark comes from
+                        a reproducible experiment.
+                    </p>
+
+                    <button class="primary" data-go="vision">
+                        Open vision playground →
+                    </button>
+
+                    <button class="secondary" data-go="bench">
+                        Explore benchmarks
+                    </button>
+
+                </div>
+
+                <div class="orb" aria-hidden="true">
+
+                    <div class="ring r1"></div>
+                    <div class="ring r2"></div>
+                    <div class="ring r3"></div>
+
+                    <div class="core">AI</div>
+
+                    <span class="orbit-label o1">VISION</span>
+                    <span class="orbit-label o2">REASONING</span>
+                    <span class="orbit-label o3">ROUTING</span>
+
+                </div>
+
+            </div>
+
+            <div id="stats" class="metrics"></div>
+
+            <div class="two">
+
+                <article class="panel">
+
+                    <h3>Architecture</h3>
+
+                    <div class="pipeline">
+
+                        <div>
+                            01 <b>Image / chart ingestion</b>
+                            <small>
+                                Bounded decoding · preprocessing
+                            </small>
+                        </div>
+
+                        <div>
+                            02 <b>Classical ML + CNN + INT8</b>
+                            <small>Learned adaptive routing</small>
+                        </div>
+
+                        <div>
+                            03 <b>Verified facts + tiny Transformer</b>
+                            <small>
+                                LoRA-adapted structured generation
+                            </small>
+                        </div>
+
+                        <div>
+                            04 <b>Serving + evaluation</b>
+                            <small>
+                                FastAPI · model integrity · measured metrics
+                            </small>
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <article class="panel">
+
+                    <h3>Research scope</h3>
+
+                    <p class="muted">
+                        What is actually included in this release:
+                    </p>
+
+                    <div id="scope"></div>
+
+                </article>
+
+            </div>
+
+            <article class="panel">
+
+                <div class="section-head">
+
+                    <h3>Current process telemetry</h3>
+
+                    <button id="refresh" class="small">
+                        Refresh
+                    </button>
+
+                </div>
+
+                <div class="metrics" id="telemetry"></div>
+
+                <p class="muted tiny">
+                    Prediction requests only. These counters reset
+                    when the server restarts.
+                </p>
+
+            </article>
+
+        </section>
+
+        <!-- Vision Playground -->
+
+        <section id="vision" class="page" hidden>
+
+            <div class="notice">
+                Single handwritten digit recognition.
+                Held-out samples come from a real UCI digit dataset.
+                Drawings and uploaded photos may be out of distribution.
+            </div>
+
+            <div class="two">
+
+                <article class="panel">
+
+                    <div class="section-head">
+
+                        <h3>Input image</h3>
+
+                        <span class="badge" id="source">
+                            Held-out sample
+                        </span>
+
+                    </div>
+
+                    <div class="canvas-wrap">
+
+                        <canvas
+                            id="draw"
+                            width="280"
+                            height="280"
+                            aria-label="Draw a single digit"
+                        ></canvas>
+
+                    </div>
+
+                    <div class="actions">
+
+                        <button id="clear">Clear / draw</button>
+
+                        <label class="button" for="upload">
+                            Upload image
+                        </label>
+
+                        <input
+                            type="file"
+                            id="upload"
+                            accept="image/png,image/jpeg,image/webp"
+                            hidden
+                        >
+
+                    </div>
+
+                    <p class="muted tiny">
+                        Choose a real test sample (labels shown):
+                    </p>
+
+                    <div id="samples" class="samples"></div>
+
+                    <label for="model">Inference model</label>
+
+                    <select id="model">
+
+                        <option value="adaptive">
+                            DQN adaptive router
+                        </option>
+
+                        <option value="cnn">
+                            CNN teacher
+                        </option>
+
+                        <option value="svm">
+                            RBF SVM
+                        </option>
+
+                        <option value="logistic">
+                            Logistic regression
+                        </option>
+
+                        <option value="student">
+                            Distilled FP32 student
+                        </option>
+
+                        <option value="int8">
+                            INT8 student
+                        </option>
+
+                    </select>
+
+                    <button class="primary full" id="predict">
+                        Run inference
+                    </button>
+
+                </article>
+
+                <article class="panel">
+
+                    <div class="section-head">
+
+                        <h3>Prediction result</h3>
+
+                        <span class="badge" id="result-status">
+                            Waiting
+                        </span>
+
+                    </div>
+
+                    <div class="prediction">
+
+                        <div id="pred-label">—</div>
+
+                        <div>
+
+                            <div class="eyebrow">
+                                PREDICTED DIGIT
+                            </div>
+
+                            <div id="pred-conf">
+                                Run a model to begin.
+                            </div>
+
+                            <div
+                                class="muted"
+                                id="pred-label-info"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+                    <div id="route"></div>
+
+                    <div id="probs" class="bars"></div>
+
+                    <div class="two compact">
+
+                        <div>
+
+                            <h4>Model input (8×8)</h4>
+
+                            <canvas
+                                id="pixels"
+                                width="160"
+                                height="160"
+                                aria-label="Preprocessed model pixels"
+                            ></canvas>
+
+                        </div>
+
+                        <div>
+
+                            <h4>Occlusion attribution</h4>
+
+                            <canvas
+                                id="heat"
+                                width="160"
+                                height="160"
+                                aria-label="Pixel occlusion attribution map"
+                            ></canvas>
+
+                        </div>
+
+                    </div>
+
+                    <p id="heatnote" class="muted tiny">
+                        Warm cells reduce predicted-class score
+                        when removed; cool cells increase it.
+                        Not causal proof.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <article class="panel">
+
+                <h3>Live model comparison</h3>
+
+                <div class="table-wrap" id="compare"></div>
+
+            </article>
+
+        </section>
+
+        <!-- Updated Multimodal Reasoning -->
+
+        <section id="reason" class="page" hidden>
+
+            <div class="notice">
+                Template chart reasoning: computer vision extracts
+                two bar values, deterministic code verifies facts,
+                and the tiny Transformer attempts a report.
+                General images, PDFs and videos are not supported
+                by this release.
+            </div>
+
+            <div class="two">
+
+                <article class="panel">
+
+                    <h3>Visual reasoning input</h3>
+
+                    <div class="form-row">
+
+                        <label>
+                            Bar A
+                            <input
+                                id="a"
+                                type="number"
+                                min="0"
+                                max="19"
+                                value="7"
+                            >
+                        </label>
+
+                        <label>
+                            Bar B
+                            <input
+                                id="b"
+                                type="number"
+                                min="0"
+                                max="19"
+                                value="12"
+                            >
+                        </label>
+
+                    </div>
+
+                    <button id="make-chart">
+                        Generate &amp; analyze
+                    </button>
+
+                    <div class="chart-img">
+
+                        <img
+                            id="chart"
+                            alt="Two-bar synthetic chart"
+                            hidden
+                        >
+
+                    </div>
+
+                    <div class="actions">
+
+                        <a
+                            id="save-chart"
+                            class="button"
+                            download="omnimind-chart.png"
+                            hidden
+                        >
+                            Download PNG
+                        </a>
+
+                        <label
+                            class="button"
+                            for="chart-upload"
+                        >
+                            Upload template PNG
+                        </label>
+
+                        <input
+                            id="chart-upload"
+                            type="file"
+                            accept="image/png"
+                            hidden
+                        >
+
+                    </div>
+
+                    <label for="task">Task</label>
+
+                    <select id="task">
+
+                        <option value="report">
+                            Grounded structured report
+                        </option>
+
+                        <option value="sum">
+                            Neural sum experiment
+                        </option>
+
+                        <option value="max">
+                            Neural maximum experiment
+                        </option>
+
+                        <option value="parity">
+                            Neural parity experiment
+                        </option>
+
+                    </select>
+
+                    <div class="actions">
+
+                        <button id="read-chart" class="primary">
+                            Analyze chart →
+                        </button>
+
+                        <button id="text-reason">
+                            Text-only comparison
+                        </button>
+
+                    </div>
+
+                    <p
+                        id="reason-status"
+                        role="status"
+                        aria-live="polite"
+                        class="muted"
+                    >
+                        Loading chart…
+                    </p>
+
+                </article>
+
+                <article class="panel">
+
+                    <h3>Model outputs</h3>
+
+                    <div id="reason-output">
+
+                        <p class="muted">
+                            Generate a chart, then analyze it to see
+                            the base model, LoRA model and independently
+                            verified facts.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Benchmark Arena -->
+
+        <section id="bench" class="page" hidden>
+
+            <div class="notice">
+                Bundled actual held-out results, not fabricated targets.
+                Latency was measured on the training environment,
+                not your laptop or public hosting.
+            </div>
+
+            <div class="two">
+
+                <article class="panel">
+
+                    <h3>Held-out accuracy</h3>
+
+                    <div class="bars" id="accuracy"></div>
+
+                </article>
+
+                <article class="panel">
+
+                    <h3>Single-sample inference latency</h3>
+
+                    <div id="latency" class="bars"></div>
+
+                </article>
+
+            </div>
+
+            <article class="panel">
+
+                <div class="section-head">
+
+                    <h3>Evaluation metrics</h3>
+
+                    <button id="download-results">
+                        Export JSON evidence
+                    </button>
+
+                </div>
+
+                <div class="table-wrap" id="bench-table"></div>
+
+            </article>
+
+            <article class="panel">
+
+                <div class="section-head">
+
+                    <h3>Confusion matrix</h3>
+
+                    <select id="matrix-model">
+
+                        <option>cnn</option>
+                        <option>svm</option>
+                        <option>student</option>
+                        <option>int8</option>
+                        <option>adaptive</option>
+                        <option>logistic</option>
+                        <option>random_forest</option>
+
+                    </select>
+
+                </div>
+
+                <div id="matrix"></div>
+
+                <p class="muted tiny">
+                    Rows: true labels · columns: predicted labels.
+                </p>
+
+            </article>
+
+        </section>
+
+        <!-- Training and Fine-tuning -->
+
+        <section id="training" class="page" hidden>
+
+            <div class="notice">
+                Training is offline, not triggered on this public demo.
+                Reproducible scripts, saved weights, held-out results
+                and cloud recipes are included in the project.
+            </div>
+
+            <div class="metrics" id="training-stats"></div>
+
+            <div class="two">
+
+                <article class="panel">
+
+                    <h3>CNN training loss</h3>
+
+                    <canvas
+                        class="plot"
+                        id="cnn-loss"
+                        width="640"
+                        height="260"
+                    ></canvas>
+
+                    <p class="muted tiny">
+                        Actual train loss from the stored run.
+                    </p>
+
+                </article>
+
+                <article class="panel">
+
+                    <h3>Tiny Transformer: adaptation loss</h3>
+
+                    <canvas
+                        class="plot"
+                        id="lora-loss"
+                        width="640"
+                        height="260"
+                    ></canvas>
+
+                    <p class="muted tiny">
+                        Real frozen-base low-rank adapter optimization.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <article class="panel">
+
+                <h3>Before vs. after LoRA</h3>
+
+                <div class="table-wrap" id="language-table"></div>
+
+                <p class="muted">
+                    The tiny Transformer is not a general-purpose LLM.
+                    Structured reports receive verified facts as input.
+                    Pair-disjoint arithmetic performance is recorded
+                    separately; failed predictions remain visible.
+                </p>
+
+            </article>
+
+            <article class="panel">
+
+                <h3>Cloud experiments — pending execution</h3>
+
+                <div class="cloud">
+
+                    <div>
+
+                        <span class="badge pending">NOT RUN</span>
+
+                        <h4>Qwen2.5-0.5B-Instruct</h4>
+
+                        <p>
+                            Actual SFT LoRA / optional 4-bit QLoRA
+                            recipe, with answer-only masking and
+                            pre/post held-out evaluation.
+                        </p>
+
+                        <code>research/finetune_qwen.py</code>
+
+                    </div>
+
+                    <div>
+
+                        <span class="badge pending">NOT RUN</span>
+
+                        <h4>SmolVLM-256M-Instruct</h4>
+
+                        <p>
+                            Vision-language LoRA on synthetic bar charts.
+                            Requires GPU, model downloads and validation.
+                        </p>
+
+                        <code>research/finetune_vlm.py</code>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- Optimization and Reinforcement Learning -->
+
+        <section id="optimize" class="page" hidden>
+
+            <div class="two">
+
+                <article class="panel">
+
+                    <h3>FP32 vs INT8 student</h3>
+
+                    <div id="quant"></div>
+
+                    <p class="muted">
+                        Numeric INT8 weights and activations with
+                        INT32 accumulation. Model parameters only,
+                        not total process RAM. NumPy implementation
+                        is not an optimized hardware kernel.
+                    </p>
+
+                </article>
+
+                <article class="panel">
+
+                    <h3>Knowledge distillation</h3>
+
+                    <div id="distill"></div>
+
+                    <p class="muted">
+                        Teacher/student comparison includes a
+                        same-architecture undistilled control.
+                        An improvement is not assumed.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <article class="panel">
+
+                <h3>DQN routing: reward history</h3>
+
+                <canvas
+                    id="rl-chart"
+                    class="plot"
+                    width="640"
+                    height="260"
+                ></canvas>
+
+                <p class="muted">
+                    Two-stage offline environment.
+                    Reward = correctness minus normalized simulated
+                    inference cost; not actual money or latency.
+                </p>
+
+                <div class="table-wrap" id="router-table"></div>
+
+            </article>
+
+        </section>
+
+        <!-- Model Registry -->
+
+        <section id="registry" class="page" hidden>
+
+            <div class="notice">
+                Serving models are local numeric NPZ artifacts.
+                Checksums are checked at application startup;
+                they are not cryptographic signatures of the author.
+            </div>
+
+            <article class="panel">
+
+                <h3>Model artifacts &amp; evidence</h3>
+
+                <div class="table-wrap" id="files"></div>
+
+            </article>
+
+            <article class="panel">
+
+                <h3>Reproducibility</h3>
+
+                <pre>python -m research.train_vision
+python -m research.train_language
+python scripts/manifest.py
+python -m pytest -q</pre>
+
+                <p class="muted">
+                    Run offline with training dependencies.
+                    Keep artifacts from the same experiment together.
+                    Refer to README and the model card for limitations.
+                </p>
+
+            </article>
+
+        </section>
+
+        <footer>
+            OMNIMIND AI / RESEARCH DEMONSTRATION ·
+            No external API keys ·
+            Models do not guarantee correctness.
+        </footer>
+
+    </main>
+
+</body>
+
+</html>

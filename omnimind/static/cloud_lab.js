@@ -1,0 +1,13 @@
+'use strict';
+const $=id=>document.getElementById(id);
+let revision=0,busy=false;
+function error(e){$('error').hidden=false;$('error').textContent=e.message||String(e);}
+function values(){const a=Number($('a').value),b=Number($('b').value);if(!$('a').value||!$('b').value||![a,b].every(x=>Number.isInteger(x)&&x>=0&&x<=19))throw Error('Use integers 0–19.');return {a,b};}
+async function request(path,body){const response=await fetch(path,{cache:'no-store',...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})});const data=await response.json();if(!response.ok)throw Error(typeof data.detail==='string'?data.detail:'HTTP '+response.status);return data;}
+function clear(){revision++;$('error').hidden=true;$('state').textContent='Waiting';$('result').textContent='No inference for current input.';$('chart').removeAttribute('src');}
+async function preview(){const r=revision;try{const {a,b}=values();const data=await request(`/api/cloud-lab/chart?a=${a}&b=${b}`);if(r===revision)$('chart').src=data.image;}catch(e){if(r===revision)error(e);}}
+for(const id of ['a','b','kind','compare'])$(id).addEventListener('change',()=>{clear();preview();});
+$('preview').onclick=preview;
+$('run').onclick=async()=>{if(busy)return;clear();const r=revision;try{const {a,b}=values();busy=true;$('run').disabled=true;$('state').textContent='Loading base model and adapter, then generating locally…';await preview();const out=await request('/api/cloud-lab/predict',{kind:$('kind').value,a,b,compare:$('compare').checked});if(r!==revision)return;$('state').textContent=out.adapted.exact_match?'Exact match on this example':'Prediction differs or is invalid; inspect raw output';$('result').textContent=JSON.stringify(out,null,2);}catch(e){if(r===revision){error(e);$('state').textContent='Inference failed.';}}finally{busy=false;$('run').disabled=false;}};
+const pct=x=>typeof x==='number'?(x*100).toFixed(2)+'%':'N/A';
+(async()=>{await preview();try{const s=await request('/api/cloud-lab/status');$('raw').textContent=JSON.stringify(s,null,2);const lines=[];for(const [name,m] of Object.entries(s)){lines.push(name.toUpperCase()+': '+m.status);if(m.status==='not_ready'){lines.push(m.detail,'');continue;}const g=m.gpu_evaluation;if(name==='qwen'){lines.push(`Strict JSON: ${pct(g.before.exact_json_accuracy)} → ${pct(g.after.exact_json_accuracy)} (n=${g.after.n})`);}else{for(const k of Object.keys(g.after)){lines.push(`${k}: ${pct(g.before[k]?.exact_json_accuracy)} → ${pct(g.after[k].exact_json_accuracy)} (n=${g.after[k].n})`);} }lines.push(`Kaggle peak allocated VRAM: ${m.peak_cuda_mib.toFixed(2)} MiB`,m.scope||'','');}$('metrics').textContent=lines.join('\n');}catch(e){error(e);$('metrics').textContent='Reports unavailable.';}})();

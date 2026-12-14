@@ -1,0 +1,19 @@
+{
+  "sha256": "5fabf15b4a60e5c4f42ff9d722ca3c74113edf6fd6a5d5dee5098fb8e1a8e1c8",
+  "source": "https://github.com/chenyaofo/pytorch-cifar-models/releases/download/resnet/cifar10_resnet20-4118986f.pt",
+  "source_sha256": "4118986f0df73003d572b0e397f0ac7b3f60af1f31aff3d2da164536e36f6ec8",
+  "classes": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "scope": "10 low-resolution photo categories; not open-world classification or detection.",
+  "preprocessing": "cifar10_bilinear_32_rgb"
+}

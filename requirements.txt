@@ -1,0 +1,7 @@
+# Lightweight inference only; no PyTorch, GPU, or API key.
+numpy>=2.1,<3
+scipy>=1.14,<2
+Pillow>=13,<14
+fastapi>=0.115,<1
+uvicorn>=0.32,<1
+pydantic>=2.9,<3

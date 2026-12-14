@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OmniMind AI | OCR &amp; handwriting lab</title>
+<link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/ocr.css">
+<script defer src="/static/ocr.js?v=2.1"></script>
+</head>
+<body>
+<aside><div class="brand"><span class="logo">O</span><div>OmniMind AI<small>MODEL RESEARCH LAB</small></div></div>
+<div class="nav-label">WORKSPACE</div><nav><a class="button" href="/">← Original dashboard</a><a class="button" href="/docs">API documentation ↗</a>
+<a class="button" href="/real-world">Real-world AI v5</a>
+</nav><p class="badge">Local CPU inference</p>
+<div class="sidebar-foot">OCR / Research prototype<small>Always verify uncertain output.</small></div></aside>
+<main><header><div><div class="eyebrow">RESEARCH WORKSPACE / VISION</div><h1>Handwriting &amp; OCR lab</h1></div><span id="ready" class="badge">Checking models…</span></header>
+<div id="error" role="alert" hidden></div>
+<div class="notice">Draw or upload a single horizontal line on a plain background. Choose the appropriate model. Connected sequences and arithmetic are experimental; text recognition uses pretrained English TrOCR.</div>
+<article class="panel"><label for="mode">Recognition mode</label><select id="mode"><option value="single">Single digit (MNIST)</option><option value="multi">Separated digits (segmentation + MNIST)</option><option value="sequence">Connected digit sequence (CRNN + CTC)</option><option value="equation">Basic arithmetic (CRNN + CTC)</option><option value="text">English handwritten text (TrOCR)</option></select><p id="hint" class="muted"></p>
+<div class="canvas-wrap"><canvas id="ocr-canvas" width="960" height="280" aria-label="Draw handwriting"></canvas></div>
+<div class="actions"><button id="clear">Clear / redraw</button><label class="button" for="upload">Upload image</label><input id="upload" type="file" accept="image/png,image/jpeg,image/webp" hidden><button id="download">Save input PNG</button><label for="stroke">Pen</label><input id="stroke" type="range" min="6" max="24" value="14"></div>
+<button id="recognize" class="primary full">Run recognition →</button><p id="status" class="muted" role="status" aria-live="polite">Ready.</p></article>
+<div class="two"><article class="panel"><h3>Recognition result</h3><div id="decision" class="ocr-result">—</div><p id="candidate" class="muted"></p><p id="warning" class="muted"></p><div id="details"></div>
+<div id="math" hidden><h4>Verify the recognized expression</h4><label for="expression">Edit if needed, then calculate</label><input id="expression" type="text" maxlength="80" autocomplete="off"><button id="calculate" class="primary">Verify &amp; calculate</button><p id="answer" role="status"></p></div></article>
+<article class="panel"><h3>Segmentation &amp; model comparison</h3><canvas id="boxes" width="960" height="280" aria-label="Detected digit regions"></canvas><div id="digits"></div></article></div>
+<article class="panel"><div class="section-head"><h3>Measured experiment reports</h3><button id="refresh">Refresh</button></div><p class="muted">MNIST test data and synthetic sequence evaluation are separate. Missing reports are not simulated. Optimization runs are measured on your computer.</p><div id="bench"></div></article>
+<footer>OMNIMIND AI / CPU OCR RESEARCH · No external image upload or API key.</footer></main></body></html>

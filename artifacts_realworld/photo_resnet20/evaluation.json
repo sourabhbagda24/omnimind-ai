@@ -1,0 +1,41 @@
+{
+  "dataset": "CIFAR-10 official test, fixed disjoint selection and reporting slices",
+  "selection": {
+    "mobilenetv3_onnx": {
+      "n": 80,
+      "correct": 58,
+      "accuracy": 0.725,
+      "p50_ms": 5.03995,
+      "p95_ms": 17.65026
+    },
+    "resnet20_onnx": {
+      "n": 80,
+      "correct": 63,
+      "accuracy": 0.7875,
+      "p50_ms": 2.85105,
+      "p95_ms": 9.524709999999994
+    },
+    "gained": 14,
+    "lost": 9
+  },
+  "torch_onnx_parity": "passed",
+  "onnx_bytes": 1096678,
+  "heldout": {
+    "mobilenetv3_onnx": {
+      "n": 160,
+      "correct": 107,
+      "accuracy": 0.66875,
+      "p50_ms": 4.046099999999999,
+      "p95_ms": 16.707549999999983
+    },
+    "resnet20_onnx": {
+      "n": 160,
+      "correct": 127,
+      "accuracy": 0.79375,
+      "p50_ms": 3.4471,
+      "p95_ms": 10.539819999999999
+    },
+    "gained": 33,
+    "lost": 13
+  }
+}

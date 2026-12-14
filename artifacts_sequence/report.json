@@ -1,0 +1,214 @@
+{
+  "dataset": "MNIST official split + synthetic operators",
+  "scope": "Synthetic digit strings, simulated touching, and generated arithmetic operators; not real handwritten-line evaluation.",
+  "train_strings": 9000,
+  "test_strings": 600,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 5.079396458943685,
+      "validation": {
+        "spaced": {
+          "n": 200,
+          "exact_match": 0.005,
+          "cer": 0.9913885898815931
+        },
+        "touching": {
+          "n": 200,
+          "exact_match": 0.01,
+          "cer": 0.9844617092119867
+        },
+        "equation": {
+          "n": 200,
+          "exact_match": 0.0,
+          "cer": 0.9881889763779528
+        }
+      },
+      "batch_size": 4,
+      "eval_batch_size": 4
+    },
+    {
+      "epoch": 2,
+      "loss": 1.4403314241303338,
+      "validation": {
+        "spaced": {
+          "n": 200,
+          "exact_match": 0.405,
+          "cer": 0.1969860064585576
+        },
+        "touching": {
+          "n": 200,
+          "exact_match": 0.295,
+          "cer": 0.3362930077691454
+        },
+        "equation": {
+          "n": 200,
+          "exact_match": 0.33,
+          "cer": 0.2155511811023622
+        }
+      },
+      "batch_size": 4,
+      "eval_batch_size": 4
+    },
+    {
+      "epoch": 3,
+      "loss": 0.5717992482350932,
+      "validation": {
+        "spaced": {
+          "n": 200,
+          "exact_match": 0.655,
+          "cer": 0.09472551130247578
+        },
+        "touching": {
+          "n": 200,
+          "exact_match": 0.51,
+          "cer": 0.15760266370699222
+        },
+        "equation": {
+          "n": 200,
+          "exact_match": 0.655,
+          "cer": 0.08267716535433071
+        }
+      },
+      "batch_size": 4,
+      "eval_batch_size": 4
+    },
+    {
+      "epoch": 4,
+      "loss": 0.33423060695330303,
+      "validation": {
+        "spaced": {
+          "n": 200,
+          "exact_match": 0.685,
+          "cer": 0.077502691065662
+        },
+        "touching": {
+          "n": 200,
+          "exact_match": 0.585,
+          "cer": 0.12874583795782463
+        },
+        "equation": {
+          "n": 200,
+          "exact_match": 0.685,
+          "cer": 0.07086614173228346
+        }
+      },
+      "batch_size": 4,
+      "eval_batch_size": 4
+    },
+    {
+      "epoch": 5,
+      "loss": 0.2474531926549971,
+      "validation": {
+        "spaced": {
+          "n": 200,
+          "exact_match": 0.78,
+          "cer": 0.05166846071044134
+        },
+        "touching": {
+          "n": 200,
+          "exact_match": 0.655,
+          "cer": 0.097669256381798
+        },
+        "equation": {
+          "n": 200,
+          "exact_match": 0.735,
+          "cer": 0.05708661417322835
+        }
+      },
+      "batch_size": 4,
+      "eval_batch_size": 4
+    },
+    {
+      "epoch": 6,
+      "loss": 0.1910657917999973,
+      "validation": {
+        "spaced": {
+          "n": 200,
+          "exact_match": 0.825,
+          "cer": 0.04736275565123789
+        },
+        "touching": {
+          "n": 200,
+          "exact_match": 0.68,
+          "cer": 0.08324084350721421
+        },
+        "equation": {
+          "n": 200,
+          "exact_match": 0.75,
+          "cer": 0.05216535433070866
+        }
+      },
+      "batch_size": 4,
+      "eval_batch_size": 4
+    },
+    {
+      "epoch": 7,
+      "loss": 0.1613916459818267,
+      "validation": {
+        "spaced": {
+          "n": 200,
+          "exact_match": 0.835,
+          "cer": 0.038751345532831
+        },
+        "touching": {
+          "n": 200,
+          "exact_match": 0.72,
+          "cer": 0.06992230854605994
+        },
+        "equation": {
+          "n": 200,
+          "exact_match": 0.74,
+          "cer": 0.05511811023622047
+        }
+      },
+      "batch_size": 4,
+      "eval_batch_size": 4
+    },
+    {
+      "epoch": 8,
+      "loss": 0.13379685920952922,
+      "validation": {
+        "spaced": {
+          "n": 200,
+          "exact_match": 0.845,
+          "cer": 0.03659849300322928
+        },
+        "touching": {
+          "n": 200,
+          "exact_match": 0.71,
+          "cer": 0.07214206437291898
+        },
+        "equation": {
+          "n": 200,
+          "exact_match": 0.775,
+          "cer": 0.04625984251968504
+        }
+      },
+      "batch_size": 4,
+      "eval_batch_size": 4
+    }
+  ],
+  "test": {
+    "spaced": {
+      "n": 200,
+      "exact_match": 0.845,
+      "cer": 0.03728813559322034
+    },
+    "touching": {
+      "n": 200,
+      "exact_match": 0.7,
+      "cer": 0.07903402854006586
+    },
+    "equation": {
+      "n": 200,
+      "exact_match": 0.81,
+      "cer": 0.03872216844143272
+    }
+  },
+  "parameters": 48328,
+  "initialization": "MNIST CNN convolution transfer",
+  "smoke_only": false,
+  "effective_batch_size": 32,
+  "cpu_threads": 1
+}

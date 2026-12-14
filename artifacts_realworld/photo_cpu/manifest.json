@@ -1,0 +1,6 @@
+{
+  "sha256": "65606ee3dc8d4fcea72554642ac42eef452b74a5c86033595ca797e18a0cd8bb",
+  "source_weights_sha256": "19e39bd2bd34339febf0a63e0535e903612f10985104e28f68148c660e710e5e",
+  "preprocessing": "bilinear_96_rgb",
+  "int4_head_sha256": "ee20fafb66075ec5998ec74f1d45f27f586c43e7c493d561f91d98e301358d05"
+}

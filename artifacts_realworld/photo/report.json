@@ -1,0 +1,176 @@
+{
+  "dataset": "CIFAR-10 real photos (official 10,000-image test)",
+  "architecture": "MobileNetV3-small, ImageNet frozen feature transfer + trained classification head",
+  "classes": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "train": 20000,
+  "validation": 5000,
+  "test": 10000,
+  "models": {
+    "majority_balanced_baseline": {
+      "accuracy": 0.1
+    },
+    "transfer": {
+      "accuracy": 0.7877,
+      "macro_f1": 0.7872951636016333,
+      "confusion_matrix": [
+        [
+          748,
+          14,
+          49,
+          24,
+          11,
+          5,
+          15,
+          5,
+          105,
+          24
+        ],
+        [
+          18,
+          904,
+          0,
+          6,
+          0,
+          2,
+          6,
+          1,
+          22,
+          41
+        ],
+        [
+          29,
+          4,
+          718,
+          44,
+          61,
+          35,
+          91,
+          6,
+          10,
+          2
+        ],
+        [
+          9,
+          10,
+          27,
+          656,
+          36,
+          155,
+          71,
+          16,
+          10,
+          10
+        ],
+        [
+          11,
+          3,
+          67,
+          52,
+          708,
+          26,
+          73,
+          52,
+          8,
+          0
+        ],
+        [
+          2,
+          2,
+          22,
+          131,
+          22,
+          765,
+          22,
+          24,
+          4,
+          6
+        ],
+        [
+          3,
+          1,
+          26,
+          41,
+          11,
+          16,
+          891,
+          2,
+          7,
+          2
+        ],
+        [
+          9,
+          2,
+          40,
+          43,
+          48,
+          60,
+          17,
+          772,
+          5,
+          4
+        ],
+        [
+          33,
+          28,
+          8,
+          11,
+          0,
+          4,
+          7,
+          1,
+          889,
+          19
+        ],
+        [
+          21,
+          94,
+          5,
+          10,
+          1,
+          1,
+          2,
+          12,
+          28,
+          826
+        ]
+      ]
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.8719533578085061,
+      "validation_accuracy": 0.7582
+    },
+    {
+      "epoch": 2,
+      "loss": 0.6754738995061514,
+      "validation_accuracy": 0.7748
+    },
+    {
+      "epoch": 3,
+      "loss": 0.6169555850874502,
+      "validation_accuracy": 0.7858
+    },
+    {
+      "epoch": 4,
+      "loss": 0.5754010560223088,
+      "validation_accuracy": 0.795
+    }
+  ],
+  "device": "Tesla T4",
+  "peak_cuda_bytes": 62852096,
+  "seconds": 49.65075738399992,
+  "scope": "10 low-resolution photo categories; not open-world classification or detection."
+}

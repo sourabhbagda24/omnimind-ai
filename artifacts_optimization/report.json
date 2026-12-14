@@ -1,0 +1,45 @@
+{
+  "scope": "Same fixed official MNIST test subset, 200 warmed single-image calls per backend (or fewer if test subset smaller); CPU only. Calibration from validation, not test. Models not automatically switched.",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel",
+  "threads": 2,
+  "source": "artifacts_mnist28",
+  "backends": {
+    "numpy_fp32": {
+      "status": "measured",
+      "accuracy": 0.986,
+      "p50_ms": 1.2141000000000002,
+      "p95_ms": 2.427925,
+      "test_images": 1000,
+      "timed_calls": 200
+    },
+    "onnx_fp32": {
+      "status": "measured",
+      "accuracy": 0.986,
+      "p50_ms": 0.12185,
+      "p95_ms": 0.22205499999999978,
+      "test_images": 1000,
+      "timed_calls": 200,
+      "file_bytes": 37570,
+      "parity": "passed"
+    },
+    "onnx_int8": {
+      "status": "measured",
+      "accuracy": 0.985,
+      "p50_ms": 0.15495,
+      "p95_ms": 0.314805,
+      "test_images": 1000,
+      "timed_calls": 200,
+      "file_bytes": 15200
+    },
+    "openvino_fp32": {
+      "status": "measured",
+      "accuracy": 0.986,
+      "p50_ms": 0.42179999999999995,
+      "p95_ms": 1.3808149999999941,
+      "test_images": 1000,
+      "timed_calls": 200,
+      "parity": "passed"
+    }
+  }
+}

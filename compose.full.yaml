@@ -1,0 +1,11 @@
+services:
+  omnimind:
+    build:
+      target: full
+    environment:
+      HF_HUB_OFFLINE: "1"
+    volumes:
+      - ./realworld_runs:/models/realworld_runs:ro
+      - ./artifacts_trocr:/app/artifacts_trocr:ro
+      - ./cloud_runs:/app/cloud_runs:ro
+      - ${OMNI_HF_CACHE_DIR:-./hf_cache}/hub:/models/huggingface/hub:ro

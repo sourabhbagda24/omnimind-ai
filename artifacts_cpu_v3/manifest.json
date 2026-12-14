@@ -1,0 +1,21 @@
+{
+  "release": "CPU classical ML candidate v3",
+  "format": "numeric NPZ and JSON",
+  "sha256": {
+    "vision.npz": "33001f109b2b288fd5f83b448df4600bedc9deaf103670af7904b45db7c8de68",
+    "heldout.npz": "a39bf1656bae85132e694c369d234fbd00fac0141bb1e6292266fa6132272a4a",
+    "language.npz": "b2567a81459060a23871af5cbe4d89d15b341b303e90fc9169a5f9e1fec22362",
+    "tiny_lora_adapters.npz": "4198e08ca217b81ed6256e1ca2b1bc6bba137506eb7a0c027281ac6ae4ed3852",
+    "vision_report.json": "3c8396c6821b475d53676207b3ef0196fa589d5726d790ba4ef30abb38a92ddb",
+    "language_report.json": "15f2194e176d10f0287c72be006c5f8f1fce3303bd85f1d2cf011094c5d25af9"
+  },
+  "bytes": {
+    "vision.npz": 146676,
+    "heldout.npz": 19278,
+    "language.npz": 338314,
+    "tiny_lora_adapters.npz": 41707,
+    "vision_report.json": 36876,
+    "language_report.json": 19102
+  },
+  "limitations": "Checksums are not author signatures."
+}

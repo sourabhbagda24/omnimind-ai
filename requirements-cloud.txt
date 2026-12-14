@@ -1,0 +1,9 @@
+# Python 3.11/3.12 CUDA notebook environment; use the notebook's compatible PyTorch.
+transformers>=4.51,<5
+peft>=0.15,<0.19
+accelerate>=1.5,<2
+safetensors>=0.5,<1
+huggingface-hub>=0.29,<1
+Pillow>=13,<14
+numpy>=1.26,<3
+# For --qlora only: install a CUDA-compatible bitsandbytes release separately.

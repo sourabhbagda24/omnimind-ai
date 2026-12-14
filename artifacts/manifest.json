@@ -1,0 +1,21 @@
+{
+  "release": "OmniMind AI 1.0.0",
+  "format": "numeric NPZ (allow_pickle=False) and JSON",
+  "sha256": {
+    "vision.npz": "4814897b1198968186a3883b9e72d22cc9f0cd5b3b5112728ecc9f2bd42e4242",
+    "heldout.npz": "a39bf1656bae85132e694c369d234fbd00fac0141bb1e6292266fa6132272a4a",
+    "language.npz": "b2567a81459060a23871af5cbe4d89d15b341b303e90fc9169a5f9e1fec22362",
+    "tiny_lora_adapters.npz": "4198e08ca217b81ed6256e1ca2b1bc6bba137506eb7a0c027281ac6ae4ed3852",
+    "vision_report.json": "d36017cb64dfae58819a07d659c349d623b80c1c5df9ae317d9bb21ed2e9d7a2",
+    "language_report.json": "15f2194e176d10f0287c72be006c5f8f1fce3303bd85f1d2cf011094c5d25af9"
+  },
+  "bytes": {
+    "vision.npz": 61945,
+    "heldout.npz": 19278,
+    "language.npz": 338314,
+    "tiny_lora_adapters.npz": 41707,
+    "vision_report.json": 36490,
+    "language_report.json": 19102
+  },
+  "limitations": "Checksums detect accidental changes; not a signed supply-chain attestation."
+}

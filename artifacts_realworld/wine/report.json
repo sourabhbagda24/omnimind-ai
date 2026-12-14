@@ -1,0 +1,108 @@
+{
+  "dataset": "UCI Wine recognition (real chemical measurements, sklearn bundled)",
+  "train": 133,
+  "test": 45,
+  "seed": 42,
+  "features": [
+    "alcohol",
+    "malic_acid",
+    "ash",
+    "alcalinity_of_ash",
+    "magnesium",
+    "total_phenols",
+    "flavanoids",
+    "nonflavanoid_phenols",
+    "proanthocyanins",
+    "color_intensity",
+    "hue",
+    "od280/od315_of_diluted_wines",
+    "proline"
+  ],
+  "classes": [
+    "class_0",
+    "class_1",
+    "class_2"
+  ],
+  "models": {
+    "majority": {
+      "accuracy": 0.4,
+      "macro_f1": 0.19047619047619047,
+      "confusion_matrix": [
+        [
+          0,
+          15,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          12,
+          0
+        ]
+      ]
+    },
+    "logistic": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix": [
+        [
+          15,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          12
+        ]
+      ]
+    },
+    "mlp": {
+      "accuracy": 0.9777777777777777,
+      "macro_f1": 0.9764982373678026,
+      "confusion_matrix": [
+        [
+          15,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          1,
+          11
+        ]
+      ]
+    }
+  },
+  "example_features": [
+    13.48,
+    1.81,
+    2.41,
+    20.5,
+    100.0,
+    2.7,
+    2.98,
+    0.26,
+    1.86,
+    5.1,
+    1.04,
+    3.47,
+    920.0
+  ],
+  "example_label": 0,
+  "scope": "Small real tabular educational benchmark; no general industrial claim."
+}

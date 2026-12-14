@@ -1,0 +1,6 @@
+#ocr-canvas{width:100%;height:auto;background:white;border-radius:8px;touch-action:none;cursor:crosshair}
+#boxes{width:100%;height:auto;background:#0d1524;border:1px solid var(--line);border-radius:8px}
+#expression{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);color:var(--text);font:inherit;margin:8px 0}
+.ocr-result{font-size:clamp(24px,5vw,42px);font-weight:700;overflow-wrap:anywhere;margin:12px 0;color:var(--accent)}
+#digits .response-card{margin:12px 0}.glyph{width:112px;height:112px;image-rendering:pixelated;border:1px solid var(--line);border-radius:6px}
+#bench pre{white-space:pre-wrap;overflow-wrap:anywhere}#stroke{max-width:130px}.ocr-table{overflow:auto}.ocr-table td,.ocr-table th{white-space:normal}

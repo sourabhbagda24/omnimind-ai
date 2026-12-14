@@ -1,0 +1,227 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width,initial-scale=1"
+    >
+
+    <title>OmniMind | MNIST Vision 28</title>
+
+    <link
+        rel="stylesheet"
+        href="/static/style.css"
+    >
+
+    <script
+        defer
+        src="/static/vision28.js?v=1"
+    ></script>
+
+</head>
+
+<body>
+
+    <aside>
+
+        <div class="brand">
+
+            <span class="logo">O</span>
+
+            <div>
+                OmniMind AI
+                <small>VISION RESEARCH</small>
+            </div>
+
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <a href="/">
+            ← Original dashboard
+        </a>
+
+        <p class="badge">
+            MNIST 28×28 lab
+        </p>
+
+        <a href="/docs">
+            API documentation ↗
+        </a>
+
+    </aside>
+
+    <main>
+
+        <header>
+
+            <div>
+
+                <div class="eyebrow">
+                    VISION / CPU INFERENCE
+                </div>
+
+                <h1>
+                    Handwriting recognition v2
+                </h1>
+
+            </div>
+
+        </header>
+
+        <div class="notice">
+
+            Draw one digit, or upload a high-contrast image.
+
+            CNN and RBF SVM must agree and meet confidence
+            thresholds.
+
+            Uncertain inputs are rejected, not guessed.
+
+        </div>
+
+        <div
+            id="error"
+            role="alert"
+            hidden
+        ></div>
+
+        <div class="two">
+
+            <article class="panel">
+
+                <h3>Input image</h3>
+
+                <div class="canvas-wrap">
+
+                    <canvas
+                        id="draw"
+                        width="280"
+                        height="280"
+                        aria-label="Draw one digit"
+                    ></canvas>
+
+                </div>
+
+                <div class="actions">
+
+                    <button id="clear">
+                        Clear
+                    </button>
+
+                    <label
+                        class="button"
+                        for="upload"
+                    >
+                        Upload image
+                    </label>
+
+                    <input
+                        id="upload"
+                        type="file"
+                        accept="image/png,image/jpeg,image/webp"
+                        hidden
+                    >
+
+                </div>
+
+                <button
+                    id="predict"
+                    class="primary full"
+                >
+                    Run inference
+                </button>
+
+            </article>
+
+            <article class="panel">
+
+                <h3>Decision</h3>
+
+                <h2 id="decision">
+                    Waiting
+                </h2>
+
+                <p
+                    id="status"
+                    class="muted"
+                    aria-live="polite"
+                >
+                    Draw a digit to begin.
+                </p>
+
+                <h4>
+                    Preprocessed 28×28 pixels
+                </h4>
+
+                <canvas
+                    id="pixels"
+                    width="224"
+                    height="224"
+                ></canvas>
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Model</th>
+                                <th>Candidate</th>
+                                <th>Score</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="models"></tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+        </div>
+
+        <article class="panel">
+
+            <h3>Stored MNIST evaluation</h3>
+
+            <p
+                id="scope"
+                class="muted"
+            ></p>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Model</th>
+                            <th>Accuracy</th>
+                            <th>Macro F1</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="benchmark"></tbody>
+
+                </table>
+
+            </div>
+
+            <p id="coverage"></p>
+
+        </article>
+
+    </main>
+
+</body>
+
+</html>

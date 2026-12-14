@@ -1,0 +1,50 @@
+{
+  "dataset": "MNIST",
+  "train": 55000,
+  "validation": 5000,
+  "test": 10000,
+  "lr_original_train": 12000,
+  "svm_original_train": 4000,
+  "models": {
+    "logistic": {
+      "accuracy": 0.8989,
+      "macro_f1": 0.8970007852596542
+    },
+    "svm": {
+      "accuracy": 0.9713,
+      "macro_f1": 0.9711431893844651
+    },
+    "cnn": {
+      "accuracy": 0.9842,
+      "macro_f1": 0.9841422134433913
+    }
+  },
+  "rejection_policy": {
+    "coverage": 0.9246,
+    "accepted": 9246,
+    "accepted_accuracy": 0.9984858317110101
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.4680965678636418,
+      "validation_accuracy": 0.9628
+    },
+    {
+      "epoch": 2,
+      "loss": 0.1748824030810664,
+      "validation_accuracy": 0.9722
+    },
+    {
+      "epoch": 3,
+      "loss": 0.13594659462701095,
+      "validation_accuracy": 0.9796
+    },
+    {
+      "epoch": 4,
+      "loss": 0.11399200761279221,
+      "validation_accuracy": 0.9806
+    }
+  ],
+  "scope": "Official MNIST test split; not independent canvas handwriting."
+}
