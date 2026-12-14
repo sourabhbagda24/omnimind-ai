@@ -1,3 +1,18 @@
+# OmniMind AI
+
+**Live demo:** https://omnimind-ai-1i6i.onrender.com
+(free hosting, first request may take about a minute)
+
+**Public demo:** lightweight CPU models only.
+**Local version:** adds SQuAD, ChartQA, TextVQA, OCR and RAG.
+
+**Verified:** GitHub Actions CI passing, 13/13 live HTTP smoke checks.
+
+**Known limits:** low ChartQA accuracy and slow uncached responses on heavy models.
+
+
+
+
 # OmniMind AI — CPU-first Visual Intelligence & Model Research Lab
 
 A working, reproducible research portfolio project that connects **classical machine learning, computer vision, deep learning, custom transformer training, LoRA adaptation, reinforcement learning, knowledge distillation and INT8 model optimization** through a single live inference application.
